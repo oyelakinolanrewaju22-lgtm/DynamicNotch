@@ -20,7 +20,7 @@ jobs:
           xcodebuild -project DynamicNotch.xcodeproj -scheme DynamicNotch -configuration Release \
             -destination "generic/platform=macOS" -derivedDataPath build \
             ARCHS="x86_64 arm64" ONLY_ACTIVE_ARCH=NO MACOSX_DEPLOYMENT_TARGET=14.6 \
-            CODE_SIGNING_ALLOWED=NO build | tee build.log | grep -E "error:|warning: unre|BUILD" || { tail -60 build.log; exit 1; }
+            CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 || { grep -nE "error|fatal" build.log | cut -c1-500 | head -60; echo "--- END OF LOG"; tail -60 build.log | cut -c1-500; exit 1; }
       - name: Sign locally, check and package
         run: |
           APP=build/Build/Products/Release/DynamicNotch.app
