@@ -31,6 +31,12 @@ struct NotchCustomScaleModifier: ViewModifier {
         notchViewModel.isDynamicIsland ? 1.14 : 1.08
     }
     private let tapMovementTolerance: CGFloat = 8
+
+    init(notchViewModel: NotchViewModel, isPressed: Binding<Bool>, baseSize: CGSize) {
+        self.notchViewModel = notchViewModel
+        self._isPressed = isPressed
+        self.baseSize = baseSize
+    }
     
     func body(content: Content) -> some View {
         pressableContent(content)
