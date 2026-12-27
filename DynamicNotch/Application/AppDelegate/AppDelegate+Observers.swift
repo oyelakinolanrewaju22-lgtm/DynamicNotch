@@ -76,6 +76,19 @@ extension AppDelegate {
             .store(in: &cancellables)
 
         updateExternalDrivesMonitoringState()
+
+        settingsViewModel.externalDevices.$isAppNotificationsEnabled
+            .removeDuplicates()
+            .sink { [weak self] isEnabled in
+                guard let self, !isRunningUITests else { return }
+
+                if isEnabled {
+                    AppNotificationsMonitor.shared.startMonitoring()
+                } else {
+                    AppNotificationsMonitor.shared.stopMonitoring()
+                }
+            }
+            .store(in: &cancellables)
     }
 
     func observeDockIconVisibilityChanges() {

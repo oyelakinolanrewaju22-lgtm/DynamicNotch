@@ -121,6 +121,8 @@ enum GeneralSettingsStorage {
         static let externalDrivesNotificationsEnabled = "settings.notifications.externalDrives.enabled"
         static let externalDrivesNotificationDuration = "settings.notifications.externalDrives.duration"
         static let externalDrivesShowEjected = "settings.notifications.externalDrives.showEjected"
+        static let appNotificationsEnabled = "settings.notifications.apps.enabled"
+        static let appNotificationsShowText = "settings.notifications.apps.showText"
     }
 
     static let defaultValues: [String: Any] = [
@@ -253,6 +255,8 @@ enum GeneralSettingsStorage {
         Keys.calendarShowCreatedEventsOnly: false,
         Keys.externalDrivesNotificationsEnabled: true,
         Keys.externalDrivesNotificationDuration: 8,
-        Keys.externalDrivesShowEjected: true
+        Keys.externalDrivesShowEjected: true,
+        Keys.appNotificationsEnabled: true,
+        Keys.appNotificationsShowText: true
     ]
 }

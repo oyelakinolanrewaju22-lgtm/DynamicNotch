@@ -1,0 +1,34 @@
+name: Build app
+on:
+  workflow_dispatch:
+  push:
+    branches: [app-notifications]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select the newest Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)"
+          xcodebuild -version
+      - name: Build for Intel and Apple Silicon
+        run: |
+          set -o pipefail
+          xcodebuild -project DynamicNotch.xcodeproj -scheme DynamicNotch -configuration Release \
+            -destination "generic/platform=macOS" -derivedDataPath build \
+            ARCHS="x86_64 arm64" ONLY_ACTIVE_ARCH=NO MACOSX_DEPLOYMENT_TARGET=14.6 \
+            CODE_SIGNING_ALLOWED=NO build | tee build.log | grep -E "error:|warning: unre|BUILD" || { tail -60 build.log; exit 1; }
+      - name: Sign locally, check and package
+        run: |
+          APP=build/Build/Products/Release/DynamicNotch.app
+          codesign --force --deep --sign - --entitlements DynamicNotch/Application/DynamicNotch.entitlements "$APP"
+          codesign --verify --deep "$APP"
+          lipo "$APP/Contents/MacOS/DynamicNotch" -verify_arch x86_64 arm64
+          ditto -c -k --keepParent "$APP" DynamicNotch-Notifications.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DynamicNotch-Notifications
+          path: DynamicNotch-Notifications.zip

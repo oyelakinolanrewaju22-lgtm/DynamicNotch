@@ -34,7 +34,8 @@ final class AppUpdater: ObservableObject {
     
     private init() {
         if UserDefaults.standard.object(forKey: StorageKeys.automaticallyChecksForUpdates) == nil {
-            self.automaticallyChecksForUpdates = true
+            // Modified copy: an official update would replace the app notifications feature.
+            self.automaticallyChecksForUpdates = false
         } else {
             self.automaticallyChecksForUpdates = UserDefaults.standard.bool(forKey: StorageKeys.automaticallyChecksForUpdates)
         }

@@ -9,6 +9,7 @@ struct ExternalDrivesNotificationsSettingsView: View {
 
     var body: some View {
         SettingsPageScrollView {
+            AppNotificationsSettingsCard(settings: settings)
             drivesActivity
             drivesDuration
         }

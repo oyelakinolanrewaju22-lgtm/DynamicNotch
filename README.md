@@ -1,3 +1,5 @@
+> **Modified copy, December 2026.** Based on [DynamicNotch](https://github.com/jackson-storm/DynamicNotch) 1.6.6 and not made by its author. It adds app notifications, uses its own bundle identifier and turns automatic update checks off. Licensed under GPL-3.0, like the original. How banners are read was informed by [Shima](https://github.com/VendavalSC/Shima) (GPL-3.0) and [Dynamic Island for Mac](https://github.com/Zonar0/dynamic-island-mac) (MIT).
+
 <p align="center">
   <img src="DynamicNotch/Resources/Assets.xcassets/AppIcon.appiconset/logo512.png" alt="DynamicNotch logo" width="96" />
 </p>
