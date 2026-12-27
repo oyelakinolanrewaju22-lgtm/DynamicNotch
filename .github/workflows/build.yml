@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v4
       - name: Select the newest Xcode
@@ -27,6 +27,10 @@ jobs:
           codesign --force --deep --sign - --entitlements DynamicNotch/Application/DynamicNotch.entitlements "$APP"
           codesign --verify --deep "$APP"
           lipo "$APP/Contents/MacOS/DynamicNotch" -verify_arch x86_64 arm64
+          "$APP/Contents/MacOS/DynamicNotch" > launch.log 2>&1 &
+          PID=$!
+          sleep 20
+          if kill -0 "$PID"; then echo "LAUNCH OK on $(uname -m)"; kill "$PID"; else echo "::error::App quit at launch"; cat launch.log; exit 1; fi
           ditto -c -k --keepParent "$APP" DynamicNotch-Notifications.zip
       - uses: actions/upload-artifact@v4
         with:
