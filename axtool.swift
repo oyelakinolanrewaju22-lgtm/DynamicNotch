@@ -14,5 +14,6 @@ for r in NSRunningApplication.runningApplications(withBundleIdentifier:"com.appl
   print(mode,"window at",pos(w))
   for x in all(w){ let s=a(x,"AXSubrole") as? String ?? ""; if s.hasPrefix("AXNotificationCenter"){
     print("   ",s,(a(x,"AXDescription") as? String ?? "").prefix(70))
+    if mode=="close"&&s.hasSuffix("Alert"),let k=acts(x).first(where:{$0.hasPrefix("Name:Close")}){print("   close",AXUIElementPerformAction(x,k as CFString).rawValue)}
     if mode=="allow"&&s.hasSuffix("Alert"){ let n=acts(x); print("   actions",n.map{$0.split(separator:"\n").first ?? ""})
       if let k=n.first(where:{$0.contains("Allow") && !$0.contains("Don")}){print("   allow",AXUIElementPerformAction(x,k as CFString).rawValue)} } } } } }

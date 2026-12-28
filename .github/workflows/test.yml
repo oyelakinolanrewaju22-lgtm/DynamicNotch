@@ -37,10 +37,12 @@ jobs:
           sleep 2; defaults write com.Jackson.DynamicNotch.notifications hasSeenOnboarding -bool true; open /Applications/DynamicNotch.app; sleep 15
           T() { echo "[$(date +%H%M%S)]"; /tmp/axtool "$@"; }
           ( for k in $(seq 1 170); do screencapture -x -R0,0,1920,540 r/f-$(date +%H%M%S).png; sleep 0.3; done ) & CAP=$!
+          T close; sleep 3; T close; sleep 2
           for n in 1 2 3; do
             echo "== PERMISSION $n"; open -a /Applications/Tester$n.app --args "Message $n"; sleep 3; T allow; sleep 1.5
             echo "== BANNER $n"; T see; sleep 2; T see; sleep 9; echo "== AFTER $n"; T see
           done
+          echo "== TWO QUICK MESSAGES"; open -n -a /Applications/Tester3.app --args "Quick A"; sleep 1.2; open -n -a /Applications/Tester3.app --args "Quick B"; for q in 1 2 3; do sleep 1; T see; done; /tmp/axdump; sleep 10; T see
           echo "== PANEL RIGHT AFTER A MESSAGE"; open -a /Applications/Tester1.app --args "Message 4"; sleep 2; T see; T clock; sleep 3; T see; sleep 9; T see; T clock; sleep 2
           echo "== PANEL LATER"; sleep 6; T see; T clock; sleep 3; T see; screencapture -x r/panel.png; T clock; sleep 2
           echo "== QUIT WHILE HIDDEN"; open -a /Applications/Tester2.app --args "Message 5"; sleep 2; T see; osascript -e 'tell application "DynamicNotch" to quit'; sleep 1; T see
