@@ -514,6 +514,23 @@ final class NotchViewModel: ObservableObject, NotchCommandDispatching {
         }
     }
 
+    /// Offers the app shortcuts when nothing else is showing. Returns whether it did.
+    func showAppShortcutsIfIdle() -> Bool {
+        guard !isLocked, displayedContent == nil, notchModel.temporaryNotificationContent == nil else {
+            return false
+        }
+
+        let content = AppShortcutsNotchContent(apps: AppShortcutsStore.shared.installedApps) { [weak self] in
+            guard let self,
+                  notchModel.temporaryNotificationContent?.id == NotchContentRegistry.Notifications.appShortcuts.id else {
+                return
+            }
+            hideTemporaryNotification()
+        }
+        send(.showTemporaryNotification(content, duration: 60))
+        return true
+    }
+
     func openActiveWindowLink() {
         guard let content = notchModel.content, content.windowLink != nil else {
             engine.openActiveWindowLink()

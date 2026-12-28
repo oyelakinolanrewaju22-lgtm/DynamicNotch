@@ -44,10 +44,10 @@ jobs:
         with:
           name: DynamicNotch-Notifications
           path: DynamicNotch-Notifications.dmg
-      - name: Put the DMG on the dmg-download branch
+      - name: Put the DMG on the dmg-preview branch
         run: |
           mkdir out && cp DynamicNotch-Notifications.dmg out/ && cd out
           git init -q -b dmg-download
           git add DynamicNotch-Notifications.dmg
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "DMG built from $GITHUB_SHA"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" dmg-download
+          git push -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" dmg-download:dmg-preview

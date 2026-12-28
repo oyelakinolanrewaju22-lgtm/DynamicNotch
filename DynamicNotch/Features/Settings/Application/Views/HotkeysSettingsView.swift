@@ -5,6 +5,7 @@ struct HotkeysSettingsView: View {
 
     var body: some View {
         SettingsPageScrollView {
+            AppShortcutsSettingsCard()
             timerShortcutsCard
         }
     }

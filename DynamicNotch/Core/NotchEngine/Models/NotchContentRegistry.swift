@@ -145,6 +145,9 @@ enum NotchContentRegistry {
         static let appNotification = NotchContentDescriptor(
             id: "appNotifications.banner"
         )
+        static let appShortcuts = NotchContentDescriptor(
+            id: "appShortcuts.menu"
+        )
     }
 
     enum SoftwareUpdate {

@@ -105,7 +105,7 @@ private extension NotchCustomScaleModifier {
 
                         if notchViewModel.shouldExpandActiveContentOnClick && isValidPress {
                             notchViewModel.handleActiveContentTap()
-                        } else if isValidPress {
+                        } else if isValidPress, !notchViewModel.showAppShortcutsIfIdle() {
                             notchViewModel.openActiveWindowLink()
                         }
 
