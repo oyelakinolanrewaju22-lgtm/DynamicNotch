@@ -3,7 +3,7 @@ on: {push: {branches: [notification-test]}}
 permissions: {contents: write}
 jobs:
   test:
-    strategy: {fail-fast: false, max-parallel: 3, matrix: {os: [macos-26-intel, macos-15-intel, macos-15]}}
+    strategy: {fail-fast: false, max-parallel: 3, matrix: {os: [macos-15-intel, macos-26-intel]}}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
