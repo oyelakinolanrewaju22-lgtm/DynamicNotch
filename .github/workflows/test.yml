@@ -36,7 +36,9 @@ jobs:
             osascript -e "display notification \"Hello body $n\" with title \"Test Title $n\""; echo "osascript $?"
             sleep 1; screencapture -x r/$n-a.png; /tmp/axdump > r/ax-$n.txt; sleep 2; screencapture -x r/$n-b.png; sleep 9
           done
-          cat r/ax-*.txt r/observe.txt; echo == APPLOG; cat r/app.log; pgrep -l DynamicNotch
+          echo == APPLOG; log show --info --last 6m --style compact --predicate 'subsystem == "com.Jackson.DynamicNotch.notifications" or (process == "DynamicNotch" and messageType >= 16)' | cut -c1-260 | tail -60
+          echo == TCC; log show --info --last 6m --style compact --predicate 'process == "tccd" and eventMessage contains "DynamicNotch" and eventMessage contains "Accessib"' | cut -c1-500 | tail -20
+          sample DynamicNotch 2 -file r/sample.txt >/dev/null; pgrep -l DynamicNotch
           sips -Z 1100 r/*.png >/dev/null
       - if: always()
         run: |
