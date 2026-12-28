@@ -12,6 +12,11 @@ jobs:
           set +e
           mkdir r; exec > >(tee r/log.txt) 2>&1
           sw_vers; csrutil status
+          echo "== NC"; pgrep -fl -i notificationcenter; launchctl print-disabled gui/$(id -u) | grep -i notif; launchctl print gui/$(id -u)/com.apple.notificationcenterui.agent | head -30
+          lsappinfo list | grep -i -A2 notif
+          launchctl enable gui/$(id -u)/com.apple.notificationcenterui.agent; launchctl bootstrap gui/$(id -u) /System/Library/LaunchAgents/com.apple.notificationcenterui.plist; launchctl kickstart -p gui/$(id -u)/com.apple.notificationcenterui.agent
+          open /System/Library/CoreServices/NotificationCenter.app; sleep 5
+          echo "== NC after"; pgrep -fl -i notificationcenter; lsappinfo list | grep -i -A2 notif
           git fetch -q --depth 1 origin dmg-download && git show FETCH_HEAD:DynamicNotch-Notifications.dmg > a.dmg
           hdiutil attach a.dmg -nobrowse -mountpoint /tmp/dn >/dev/null; ditto /tmp/dn/DynamicNotch.app /Applications/DynamicNotch.app
           swiftc axdump.swift -o /tmp/axdump; swiftc observe.swift -o /tmp/observe
