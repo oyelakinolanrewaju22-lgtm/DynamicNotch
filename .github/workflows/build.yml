@@ -4,7 +4,7 @@ on:
   push:
     branches: [app-notifications]
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: macos-26-intel
@@ -31,8 +31,23 @@ jobs:
           PID=$!
           sleep 20
           if kill -0 "$PID"; then echo "LAUNCH OK on $(uname -m)"; kill "$PID"; else echo "::error::App quit at launch"; cat launch.log; exit 1; fi
-          ditto -c -k --keepParent "$APP" DynamicNotch-Notifications.zip
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          mkdir dmg
+          ditto "$APP" dmg/DynamicNotch.app
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname "DynamicNotch" -srcfolder dmg -fs HFS+ -format UDZO -ov DynamicNotch-Notifications.dmg
+          hdiutil verify DynamicNotch-Notifications.dmg
+          hdiutil attach DynamicNotch-Notifications.dmg -nobrowse -mountpoint /tmp/dn
+          codesign --verify --deep --strict /tmp/dn/DynamicNotch.app && echo "DMG OK"
+          hdiutil detach /tmp/dn
       - uses: actions/upload-artifact@v4
         with:
           name: DynamicNotch-Notifications
-          path: DynamicNotch-Notifications.zip
+          path: DynamicNotch-Notifications.dmg
+      - name: Put the DMG on the dmg-download branch
+        run: |
+          mkdir out && cp DynamicNotch-Notifications.dmg out/ && cd out
+          git init -q -b dmg-download
+          git add DynamicNotch-Notifications.dmg
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "DMG built from $GITHUB_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" dmg-download
