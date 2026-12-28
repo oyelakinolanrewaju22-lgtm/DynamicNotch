@@ -8,7 +8,6 @@ struct AppNotificationModel {
     let appName: String
     let title: String
     let message: String
-    let icon: NSImage?
     let appURL: URL?
     let banner: AXUIElement?
 

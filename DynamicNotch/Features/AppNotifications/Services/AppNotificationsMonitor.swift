@@ -31,7 +31,7 @@ final class AppNotificationsMonitor: ObservableObject {
     private var pollTimer: Timer?
     private var pendingScan: DispatchWorkItem?
     private var seenIDs: [String] = []
-    private var iconCache: [String: (url: URL?, icon: NSImage?)] = [:]
+    private var appURLs: [String: URL] = [:]
 
     private init() {}
 
@@ -78,8 +78,7 @@ final class AppNotificationsMonitor: ObservableObject {
                 appName: "DynamicNotch",
                 title: "DynamicNotch",
                 message: "This is how your notifications will look.",
-                icon: NSApp.applicationIconImage,
-                appURL: nil,
+                appURL: Bundle.main.bundleURL,
                 banner: nil
             )
         )
@@ -248,34 +247,30 @@ final class AppNotificationsMonitor: ObservableObject {
         }
 
         let message = [subtitle, body].filter { !$0.isEmpty }.joined(separator: "\n")
-        let app = appDetails(named: appName)
 
         return AppNotificationModel(
             id: [string(banner, kAXIdentifierAttribute), appName, title, message].joined(separator: "|"),
             appName: appName,
             title: title.isEmpty ? appName : title,
             message: message,
-            icon: app.icon,
-            appURL: app.url,
+            appURL: appURL(named: appName),
             banner: banner
         )
     }
 
     // MARK: - Finding the app
 
-    private func appDetails(named name: String) -> (url: URL?, icon: NSImage?) {
-        guard !name.isEmpty else { return (nil, nil) }
-        if let cached = iconCache[name] { return cached }
+    private func appURL(named name: String) -> URL? {
+        guard !name.isEmpty else { return nil }
+        if let cached = appURLs[name] { return cached }
 
         let running = NSWorkspace.shared.runningApplications
             .first { clean($0.localizedName ?? "") == name }?
             .bundleURL
-        let url = running ?? installedApp(named: name)
-        guard let url else { return (nil, nil) }
+        guard let url = running ?? installedApp(named: name) else { return nil }
 
-        let details: (url: URL?, icon: NSImage?) = (url, NSWorkspace.shared.icon(forFile: url.path))
-        iconCache[name] = details
-        return details
+        appURLs[name] = url
+        return url
     }
 
     private func installedApp(named name: String) -> URL? {

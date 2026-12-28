@@ -6,6 +6,7 @@ struct AppNotificationView: View {
     let showsMessage: Bool
 
     @Environment(\.isNotchlessScreen) private var isNotchlessScreen
+    @State private var icon: NSImage?
 
     private var heading: String {
         guard !showsMessage, !notification.appName.isEmpty else { return notification.title }
@@ -39,15 +40,20 @@ struct AppNotificationView: View {
 
             Spacer(minLength: 0)
         }
-        .id(notification.id)
         .padding(.top, isNotchlessScreen ? 0 : 20)
         .padding(.leading, isNotchlessScreen ? 20 : 40)
         .padding(.trailing, isNotchlessScreen ? 24 : 36)
+        .task(id: notification.id) {
+            icon = nil
+            if let url = notification.appURL {
+                icon = await AppIconLoader.icon(for: url)
+            }
+        }
     }
 
     @ViewBuilder
     private var appIcon: some View {
-        if let icon = notification.icon {
+        if let icon {
             Image(nsImage: icon)
                 .resizable()
                 .scaledToFit()
