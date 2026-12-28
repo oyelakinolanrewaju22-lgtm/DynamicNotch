@@ -2,12 +2,19 @@ import Foundation
 internal import AppKit
 import ApplicationServices
 import OSLog
+import Combine
 
 /// Watches Notification Center through Accessibility and reports each new banner.
 /// Text is kept in memory only while it is shown: nothing is logged, stored or sent.
 @MainActor
-final class AppNotificationsMonitor {
+final class AppNotificationsMonitor: ObservableObject {
     static let shared = AppNotificationsMonitor()
+
+    enum Status {
+        case off, needsAccess, waiting, watching
+    }
+
+    @Published private(set) var status: Status = .off
 
     var onNotification: ((AppNotificationModel) -> Void)?
 
@@ -21,7 +28,7 @@ final class AppNotificationsMonitor {
     )
     private var observer: AXObserver?
     private var observedPID: pid_t = 0
-    private var attachTimer: Timer?
+    private var pollTimer: Timer?
     private var pendingScan: DispatchWorkItem?
     private var seenIDs: [String] = []
     private var iconCache: [String: (url: URL?, icon: NSImage?)] = [:]
@@ -37,30 +44,67 @@ final class AppNotificationsMonitor {
     }
 
     func startMonitoring() {
-        guard attachTimer == nil else { return }
+        guard pollTimer == nil else { return }
         attachIfNeeded()
-        // Accessibility may be granted later, and Notification Center can restart.
-        attachTimer = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { _ in
+        logger.notice("App notifications on, accessibility: \(AXIsProcessTrusted(), privacy: .public)")
+        // Access can be granted later, Notification Center can restart, and macOS doesn't always
+        // announce a banner or its text in time, so this also looks once a second.
+        let timer = Timer(timeInterval: 1, repeats: true) { _ in
             DispatchQueue.main.async {
-                AppNotificationsMonitor.shared.attachIfNeeded()
+                AppNotificationsMonitor.shared.poll()
+            }
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        pollTimer = timer
+
+        if !AXIsProcessTrusted() {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+                if !AXIsProcessTrusted() { AppNotificationsMonitor.requestAccess() }
             }
         }
     }
 
+    private func poll() {
+        guard pollTimer != nil else { return }
+        attachIfNeeded()
+        scheduleScan(after: 0)
+    }
+
+    /// Shows a sample in the notch, without needing any access.
+    func showSample() {
+        onNotification?(
+            AppNotificationModel(
+                id: UUID().uuidString,
+                appName: "DynamicNotch",
+                title: "DynamicNotch",
+                message: "This is how your notifications will look.",
+                icon: NSApp.applicationIconImage,
+                appURL: nil,
+                banner: nil
+            )
+        )
+    }
+
     func stopMonitoring() {
-        attachTimer?.invalidate()
-        attachTimer = nil
+        pollTimer?.invalidate()
+        pollTimer = nil
         detach()
+        setStatus(.off)
     }
 
     // MARK: - Observing Notification Center
 
     private func attachIfNeeded() {
-        guard AXIsProcessTrusted(),
-              let app = NSRunningApplication
+        guard AXIsProcessTrusted() else {
+            detach()
+            setStatus(.needsAccess)
+            return
+        }
+        guard let app = NSRunningApplication
                 .runningApplications(withBundleIdentifier: Self.notificationCenterID)
                 .first(where: { !$0.isTerminated }) else {
             detach()
+            setStatus(.waiting)
             return
         }
 
@@ -80,14 +124,9 @@ final class AppNotificationsMonitor {
         }
 
         let element = AXUIElementCreateApplication(pid)
-        var isObserving = false
         for name in [kAXWindowCreatedNotification, kAXCreatedNotification, kAXLayoutChangedNotification] {
-            if AXObserverAddNotification(created, element, name as CFString, nil) == .success {
-                isObserving = true
-            }
+            AXObserverAddNotification(created, element, name as CFString, nil)
         }
-        // Leaves the observer unset so that the timer tries again.
-        guard isObserving else { return }
 
         CFRunLoopAddSource(CFRunLoopGetMain(), AXObserverGetRunLoopSource(created), .commonModes)
         observer = created
@@ -97,7 +136,12 @@ final class AppNotificationsMonitor {
         for banner in currentBanners() {
             if let model = readBanner(banner) { remember(model.id) }
         }
-        logger.info("Watching Notification Center")
+        setStatus(.watching)
+        logger.notice("Watching Notification Center")
+    }
+
+    private func setStatus(_ newStatus: Status) {
+        if status != newStatus { status = newStatus }
     }
 
     private func detach() {
@@ -130,7 +174,10 @@ final class AppNotificationsMonitor {
         }
 
         guard fresh.count <= Self.maximumSimultaneousBanners, !Self.isScreenLocked else { return }
-        fresh.forEach { onNotification?($0) }
+        for notification in fresh {
+            logger.notice("Showing an app notification")
+            onNotification?(notification)
+        }
     }
 
     private func remember(_ id: String) {

@@ -3,6 +3,24 @@ internal import AppKit
 
 struct AppNotificationsSettingsCard: View {
     @ObservedObject var settings: ExternalDevicesSettingsStore
+    @ObservedObject private var monitor = AppNotificationsMonitor.shared
+
+    init(settings: ExternalDevicesSettingsStore) {
+        self.settings = settings
+    }
+
+    private var statusText: LocalizedStringKey {
+        switch monitor.status {
+        case .off:
+            "App notifications are off."
+        case .needsAccess:
+            "Not allowed yet. If DynamicNotch is already on in the list, remove it with the minus button and add it again."
+        case .waiting:
+            "Waiting for Notification Center."
+        case .watching:
+            "Working. DynamicNotch is watching for notifications."
+        }
+    }
 
     var body: some View {
         SettingsCard(title: "App notifications") {
@@ -30,12 +48,24 @@ struct AppNotificationsSettingsCard: View {
 
             SettingsButtonRow(
                 title: "Accessibility access",
-                description: "Lets DynamicNotch read banners as they appear.",
+                description: statusText,
                 systemImage: "accessibility",
                 color: .gray,
                 buttonTitle: "Open",
                 accessibilityIdentifier: "settings.notifications.apps.accessibility",
                 action: openAccessibilitySettings
+            )
+
+            Divider().opacity(0.6)
+
+            SettingsButtonRow(
+                title: "Show a sample",
+                description: "Shows a sample notification so you can check how it looks.",
+                systemImage: "sparkles",
+                color: .purple,
+                buttonTitle: "Show",
+                accessibilityIdentifier: "settings.notifications.apps.sample",
+                action: { AppNotificationsMonitor.shared.showSample() }
             )
         }
     }
