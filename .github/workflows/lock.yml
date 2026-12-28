@@ -1,9 +1,0 @@
-name: Lock check
-on: {push: {branches: [lock-check]}}
-jobs:
-  c:
-    strategy: {fail-fast: false, matrix: {os: [macos-15-intel, macos-26-intel]}}
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v4
-      - run: swiftc lock.swift -o l && ./l
