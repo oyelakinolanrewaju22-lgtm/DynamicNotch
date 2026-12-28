@@ -43,7 +43,10 @@ struct AppShortcutsView: View {
     private var addButton: some View {
         Button {
             onClose()
-            AppShortcutsStore.shared.chooseApps()
+            // macOS can take a while to load the panel, so the notch closes first.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                AppShortcutsStore.shared.chooseApps()
+            }
         } label: {
             Image(systemName: "plus")
         }
