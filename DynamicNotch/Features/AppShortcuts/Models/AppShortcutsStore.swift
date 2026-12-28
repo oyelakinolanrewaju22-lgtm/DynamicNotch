@@ -12,6 +12,7 @@ final class AppShortcutsStore: ObservableObject {
     private static let storageKey = "settings.notch.appShortcuts"
 
     @Published private(set) var apps: [URL]
+    private var openPanel: NSOpenPanel?
 
     private init() {
         let paths = UserDefaults.standard.stringArray(forKey: Self.storageKey) ?? []
@@ -42,6 +43,10 @@ final class AppShortcutsStore: ObservableObject {
     /// Lets the user pick apps in a standard open panel.
     func chooseApps() {
         guard canAddMore else { return }
+        if let openPanel {
+            openPanel.makeKeyAndOrderFront(nil)
+            return
+        }
 
         let panel = NSOpenPanel()
         panel.directoryURL = URL(fileURLWithPath: "/Applications")
@@ -51,10 +56,18 @@ final class AppShortcutsStore: ObservableObject {
         panel.message = "Choose up to \(Self.maximumCount - apps.count) for the notch"
         panel.prompt = "Add"
 
+        openPanel = panel
         NSApp.activate(ignoringOtherApps: true)
-        guard panel.runModal() == .OK else { return }
+        // Not modal, so the notch keeps working while the panel is open.
+        panel.begin { [weak self] response in
+            guard let self else { return }
+            openPanel = nil
+            if response == .OK { add(panel.urls) }
+        }
+    }
 
-        for url in panel.urls where canAddMore {
+    private func add(_ urls: [URL]) {
+        for url in urls where canAddMore {
             let app = URL(fileURLWithPath: url.path)
             if !apps.contains(app) { apps.append(app) }
         }

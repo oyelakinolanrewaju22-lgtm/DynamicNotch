@@ -43,8 +43,7 @@ struct AppShortcutsView: View {
     private var addButton: some View {
         Button {
             onClose()
-            // Opens after this click has finished, because the panel blocks until it closes.
-            DispatchQueue.main.async { AppShortcutsStore.shared.chooseApps() }
+            AppShortcutsStore.shared.chooseApps()
         } label: {
             Image(systemName: "plus")
         }
