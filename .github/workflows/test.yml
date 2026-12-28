@@ -3,7 +3,7 @@ on: {push: {branches: [notification-test]}}
 permissions: {contents: write}
 jobs:
   test:
-    strategy: {fail-fast: false, max-parallel: 2, matrix: {os: [macos-26-intel, macos-15-intel]}}
+    strategy: {fail-fast: false, max-parallel: 3, matrix: {os: [macos-26-intel, macos-15-intel, macos-15]}}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -33,16 +33,18 @@ jobs:
           sudo killall tccd; sleep 2
           log stream --level info --predicate 'subsystem == "com.Jackson.DynamicNotch.notifications"' > r/app.log & 
           sleep 2; defaults write com.Jackson.DynamicNotch.notifications hasSeenOnboarding -bool true; open /Applications/DynamicNotch.app; sleep 15
-          screencapture -x r/0-before.png
-          /tmp/observe > r/observe.txt & sleep 2
-          for n in 1 2 3; do
-            osascript -e "display notification \"Hello body $n\" with title \"Test Title $n\""; echo "osascript $?"
-            sleep 2.5; screencapture -x r/$n-a.png; /tmp/axdump > r/ax-$n.txt; sleep 2; screencapture -x r/$n-b.png; sleep 9
+          ( for k in $(seq 1 75); do screencapture -x -R0,0,1920,200 r/f-$(date +%H%M%S).png; sleep 0.7; done ) & CAP=$!
+          for n in 1 2 3 4; do
+            sleep 3; echo "SEND $n $(date +%H%M%S)"
+            osascript -e "display notification \"Hello body $n\" with title \"Test Title $n\""
+            sleep 4; echo "SAMPLE $n $(date +%H%M%S)"; sample DynamicNotch 1 -file r/sample-$n.txt >/dev/null 2>&1
+            sleep 8
           done
+          kill $CAP
           echo == APPLOG; log show --info --last 6m --style compact --predicate 'subsystem == "com.Jackson.DynamicNotch.notifications" or (process == "DynamicNotch" and messageType >= 16)' | cut -c1-260 | tail -60
           echo == TCC; log show --info --last 6m --style compact --predicate 'process == "tccd" and eventMessage contains "DynamicNotch" and eventMessage contains "Accessib"' | cut -c1-500 | tail -20
           sample DynamicNotch 2 -file r/sample.txt >/dev/null; pgrep -l DynamicNotch
-          sips -Z 1100 r/*.png >/dev/null
+          sips -Z 900 r/*.png >/dev/null; mkdir -p x; system_profiler SPDisplaysDataType | grep -i resol
       - if: always()
         run: |
           cd r && git init -q -b test-results-${{ matrix.os }} && git add -A
