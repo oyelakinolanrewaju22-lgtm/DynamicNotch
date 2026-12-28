@@ -38,13 +38,14 @@ jobs:
           /tmp/click click 960 24; S 02-empty-open 1.2; /tmp/click move 960 500; S 03-empty-left 2.5
           K() { osascript -e "tell application \"System Events\" to $1"; sleep "${2:-1}"; }
           F() { sleep "$2"; screencapture -x r/$1.png; }
-          /tmp/click click 960 24; sleep 1.2; /tmp/click click 960 45; F full-1-panel 3
-          K 'keystroke "g" using {command down, shift down}' 2; K 'keystroke "/System/Applications/Chess.app"' 2; K 'key code 36' 2; F full-2-picked 0; K 'key code 36' 2
+          W() { for k in $(seq 1 60); do N=$(osascript -e "tell application \"System Events\" to get name of every window of process \"DynamicNotch\"" 2>&1); case "$N" in *$1*) break;; esac; sleep 2; done; echo "waited $((k*2))s for $1: $N"; }
+          /tmp/click click 960 24; sleep 1.2; /tmp/click click 960 45; /tmp/click move 960 900; S 04-closing 0.5; W Open; F full-1-panel 2
+          K 'keystroke "g" using {command down, shift down}' 6; K 'keystroke "/System/Applications/Chess.app"' 4; K 'key code 36' 6; F full-2-picked 0; K 'key code 36' 8
           echo "SAVED:"; defaults read $B settings.notch.appShortcuts
-          /tmp/click click 960 24; S 04-one-app 1.5; /tmp/click move 960 500; sleep 2
-          /tmp/click right 960 24; sleep 1; F full-3-menu 0; K 'key code 125' 0.4; K 'key code 125' 0.4; K 'key code 36' 3
+          /tmp/click click 960 24; S 04-one-app 2; /tmp/click move 960 900; sleep 3
+          /tmp/click right 960 24; sleep 2; K 'key code 125' 1; K 'key code 125' 1; K 'key code 36' 3; W General
           P=$(osascript -e 'tell application "System Events" to get position of window "General" of process "DynamicNotch"'); echo "SETTINGS AT $P"
-          X=${P%%,*}; Y=${P##*, }; /tmp/click click $((X+70)) $((Y+97)); F full-4-settings 2.5
+          X=${P%%,*}; Y=${P##*, }; /tmp/click click $((X+70)) $((Y+97)); F full-4-settings 10
           pkill -x DynamicNotch; sleep 2
           echo "== THREE APPS"; defaults write $B settings.notch.appShortcuts -array /System/Applications/Calculator.app /System/Applications/Notes.app /System/Applications/Chess.app
           open /Applications/DynamicNotch.app; sleep 18
