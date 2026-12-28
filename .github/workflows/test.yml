@@ -19,6 +19,8 @@ jobs:
           echo "== NC after"; pgrep -fl -i notificationcenter; lsappinfo list | grep -i -A2 notif
           git fetch -q --depth 1 origin dmg-download && git show FETCH_HEAD:DynamicNotch-Notifications.dmg > a.dmg
           hdiutil attach a.dmg -nobrowse -mountpoint /tmp/dn >/dev/null; ditto /tmp/dn/DynamicNotch.app /Applications/DynamicNotch.app
+          for t in 1 2 3 4; do B="/Applications/Tester$t.app"; mkdir -p "$B/Contents/MacOS"; swiftc notifier.swift -o "$B/Contents/MacOS/Tester$t"
+          printf '<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleIdentifier</key><string>test.sender%s</string><key>CFBundleName</key><string>Tester%s</string><key>CFBundleExecutable</key><string>Tester%s</string><key>CFBundlePackageType</key><string>APPL</string><key>LSUIElement</key><true/></dict></plist>' $t $t $t > "$B/Contents/Info.plist"; codesign --force -s - "$B"; done
           swiftc axdump.swift -o /tmp/axdump; swiftc observe.swift -o /tmp/observe
           for db in "/Library/Application Support/com.apple.TCC/TCC.db"; do
             sudo sqlite3 "$db" ".schema access" | head -20
@@ -33,11 +35,12 @@ jobs:
           sudo killall tccd; sleep 2
           log stream --level info --predicate 'subsystem == "com.Jackson.DynamicNotch.notifications"' > r/app.log & 
           sleep 2; defaults write com.Jackson.DynamicNotch.notifications hasSeenOnboarding -bool true; open /Applications/DynamicNotch.app; sleep 15
-          ( for k in $(seq 1 75); do screencapture -x -R0,0,1920,200 r/f-$(date +%H%M%S).png; sleep 0.7; done ) & CAP=$!
+          ( for k in $(seq 1 95); do screencapture -x -R0,0,1920,200 r/f-$(date +%H%M%S).png; sleep 0.7; done ) & CAP=$!
           for n in 1 2 3 4; do
             sleep 3; echo "SEND $n $(date +%H%M%S)"
             osascript -e "display notification \"Hello body $n\" with title \"Test Title $n\""
-            sleep 4; echo "SAMPLE $n $(date +%H%M%S)"; sample DynamicNotch 1 -file r/sample-$n.txt >/dev/null 2>&1
+            open -a /Applications/Tester$n.app --args "Tester title $n"
+            sleep 4; /tmp/axdump > r/ax-$n.txt; echo "SAMPLE $n $(date +%H%M%S)"; sample DynamicNotch 1 -file r/sample-$n.txt >/dev/null 2>&1
             sleep 8
           done
           kill $CAP
