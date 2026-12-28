@@ -32,12 +32,12 @@ jobs:
           done; done
           sudo killall tccd; sleep 2
           log stream --level info --predicate 'subsystem == "com.Jackson.DynamicNotch.notifications"' > r/app.log & 
-          sleep 2; open /Applications/DynamicNotch.app; sleep 12
+          sleep 2; defaults write com.Jackson.DynamicNotch.notifications hasSeenOnboarding -bool true; open /Applications/DynamicNotch.app; sleep 15
           screencapture -x r/0-before.png
           /tmp/observe > r/observe.txt & sleep 2
           for n in 1 2 3; do
             osascript -e "display notification \"Hello body $n\" with title \"Test Title $n\""; echo "osascript $?"
-            sleep 1; screencapture -x r/$n-a.png; /tmp/axdump > r/ax-$n.txt; sleep 2; screencapture -x r/$n-b.png; sleep 9
+            sleep 2.5; screencapture -x r/$n-a.png; /tmp/axdump > r/ax-$n.txt; sleep 2; screencapture -x r/$n-b.png; sleep 9
           done
           echo == APPLOG; log show --info --last 6m --style compact --predicate 'subsystem == "com.Jackson.DynamicNotch.notifications" or (process == "DynamicNotch" and messageType >= 16)' | cut -c1-260 | tail -60
           echo == TCC; log show --info --last 6m --style compact --predicate 'process == "tccd" and eventMessage contains "DynamicNotch" and eventMessage contains "Accessib"' | cut -c1-500 | tail -20
