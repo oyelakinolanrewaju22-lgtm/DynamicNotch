@@ -26,8 +26,8 @@ final class AppNotificationsMonitor: ObservableObject {
         subsystem: Bundle.main.bundleIdentifier ?? "DynamicNotch",
         category: "AppNotificationsMonitor"
     )
-    private var observer: AXObserver?
-    private var observedPID: pid_t = 0
+    /// macOS can run more than one Notification Center process, and only one shows the banners.
+    private var observers: [pid_t: AXObserver] = [:]
     private var pollTimer: Timer?
     private var pendingScan: DispatchWorkItem?
     private var seenIDs: [String] = []
@@ -99,18 +99,18 @@ final class AppNotificationsMonitor: ObservableObject {
             setStatus(.needsAccess)
             return
         }
-        guard let app = NSRunningApplication
+        let pids = Set(
+            NSRunningApplication
                 .runningApplications(withBundleIdentifier: Self.notificationCenterID)
-                .first(where: { !$0.isTerminated }) else {
-            detach()
-            setStatus(.waiting)
-            return
-        }
+                .filter { !$0.isTerminated }
+                .map(\.processIdentifier)
+        )
+        for pid in observers.keys where !pids.contains(pid) { removeObserver(for: pid) }
+        for pid in pids where observers[pid] == nil { observe(pid) }
+        setStatus(observers.isEmpty ? .waiting : .watching)
+    }
 
-        let pid = app.processIdentifier
-        if observer != nil, observedPID == pid { return }
-        detach()
-
+    private func observe(_ pid: pid_t) {
         var created: AXObserver?
         let callback: AXObserverCallback = { _, _, _, _ in
             DispatchQueue.main.async {
@@ -128,15 +128,18 @@ final class AppNotificationsMonitor: ObservableObject {
         }
 
         CFRunLoopAddSource(CFRunLoopGetMain(), AXObserverGetRunLoopSource(created), .commonModes)
-        observer = created
-        observedPID = pid
+        observers[pid] = created
 
         // Whatever is already on screen is not new.
-        for banner in currentBanners() {
+        for banner in banners(ofProcess: pid) {
             if let model = readBanner(banner) { remember(model.id) }
         }
-        setStatus(.watching)
         logger.notice("Watching Notification Center")
+    }
+
+    private func removeObserver(for pid: pid_t) {
+        guard let observer = observers.removeValue(forKey: pid) else { return }
+        CFRunLoopRemoveSource(CFRunLoopGetMain(), AXObserverGetRunLoopSource(observer), .commonModes)
     }
 
     private func setStatus(_ newStatus: Status) {
@@ -146,14 +149,11 @@ final class AppNotificationsMonitor: ObservableObject {
     private func detach() {
         pendingScan?.cancel()
         pendingScan = nil
-        guard let observer else { return }
-        CFRunLoopRemoveSource(CFRunLoopGetMain(), AXObserverGetRunLoopSource(observer), .commonModes)
-        self.observer = nil
-        observedPID = 0
+        for pid in Array(observers.keys) { removeObserver(for: pid) }
     }
 
     private func scheduleScan(after delay: TimeInterval) {
-        guard observer != nil, pendingScan == nil else { return }
+        guard !observers.isEmpty, pendingScan == nil else { return }
         let work = DispatchWorkItem {
             AppNotificationsMonitor.shared.runPendingScan()
         }
@@ -163,10 +163,10 @@ final class AppNotificationsMonitor: ObservableObject {
 
     private func runPendingScan() {
         pendingScan = nil
-        guard observer != nil else { return }
+        guard !observers.isEmpty else { return }
 
         var fresh: [AppNotificationModel] = []
-        for banner in currentBanners() {
+        for banner in observers.keys.flatMap({ banners(ofProcess: $0) }) {
             guard let model = readBanner(banner), !seenIDs.contains(model.id) else { continue }
             remember(model.id)
             fresh.append(model)
@@ -192,8 +192,8 @@ final class AppNotificationsMonitor: ObservableObject {
 
     // MARK: - Reading banners
 
-    private func currentBanners() -> [AXUIElement] {
-        let app = AXUIElementCreateApplication(observedPID)
+    private func banners(ofProcess pid: pid_t) -> [AXUIElement] {
+        let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, 0.25)
 
         var pending = elements(app, kAXWindowsAttribute)
