@@ -3,7 +3,7 @@ on: {push: {branches: [notification-test]}}
 permissions: {contents: write}
 jobs:
   test:
-    strategy: {fail-fast: false, max-parallel: 2, matrix: {os: [macos-15-intel, macos-26-intel]}}
+    strategy: {fail-fast: false, max-parallel: 2, matrix: {os: [macos-26-intel, macos-15-intel]}}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -27,6 +27,9 @@ jobs:
             done
             sudo sqlite3 "$db" "select service,client,auth_value from access where service like '%Access%'"
           done
+          for db in "/Library/Application Support/com.apple.TCC/TCC.db" "$HOME/Library/Application Support/com.apple.TCC/TCC.db"; do for sv in BluetoothAlways Calendar AppleEvents ScreenCapture; do
+            sudo sqlite3 "$db" "INSERT OR REPLACE INTO access(service,client,client_type,auth_value,auth_reason,auth_version,indirect_object_identifier,flags,last_modified) VALUES('kTCCService$sv','com.Jackson.DynamicNotch.notifications',0,2,4,1,'UNUSED',0,strftime('%s','now'));"
+          done; done
           sudo killall tccd; sleep 2
           log stream --level info --predicate 'subsystem == "com.Jackson.DynamicNotch.notifications"' > r/app.log & 
           sleep 2; open /Applications/DynamicNotch.app; sleep 12
