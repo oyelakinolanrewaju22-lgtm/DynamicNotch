@@ -1,0 +1,18 @@
+Filtering the log data using "subsystem == "com.Jackson.DynamicNotch.notifications""
+Timestamp                       Thread     Type        Activity             PID    TTL  
+2026-12-28 07:23:16.581642+0000 0x273f     Info        0x0                  2050   0    DynamicNotch: [com.Jackson.DynamicNotch.notifications:ExternalDrivesMonitor] External drives monitoring started
+2026-12-28 07:23:16.600069+0000 0x273f     Default     0x0                  2050   0    DynamicNotch: [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Watching Notification Center
+2026-12-28 07:23:16.608016+0000 0x273f     Default     0x0                  2050   0    DynamicNotch: [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Watching Notification Center
+2026-12-28 07:23:16.608226+0000 0x273f     Default     0x0                  2050   0    DynamicNotch: [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] App notifications on, accessibility: true
+2026-12-28 07:23:36.742868+0000 0x273f     Default     0x0                  2050   0    DynamicNotch: [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Showing an app notification
+2026-12-28 07:23:39.619603+0000 0x273f     Default     0x0                  2050   0    DynamicNotch: [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Showing an app notification
+2026-12-28 07:23:39.620345+0000 0x273f     Default     0x0                  2050   0    DynamicNotch: [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Hiding the system banner
+2026-12-28 07:23:44.514134+0000 0x273f     Default     0x0                  2050   0    DynamicNotch: [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Restoring the system banner window
+2026-12-28 07:23:52.477420+0000 0x273f     Default     0x0                  2050   0    DynamicNotch: [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Showing an app notification
+2026-12-28 07:23:52.477846+0000 0x273f     Default     0x0                  2050   0    DynamicNotch: [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Hiding the system banner
+2026-12-28 07:23:55.639791+0000 0x273f     Default     0x0                  2050   0    DynamicNotch: [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Watching Notification Center
+2026-12-28 07:24:07.884561+0000 0x273f     Default     0x0                  2050   0    DynamicNotch: [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Watching Notification Center
+2026-12-28 07:24:16.651615+0000 0x273f     Default     0x0                  2050   0    DynamicNotch: [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Watching Notification Center
+2026-12-28 07:24:20.651440+0000 0x273f     Default     0x0                  2050   0    DynamicNotch: [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Watching Notification Center
+2026-12-28 07:24:22.267958+0000 0x273f     Default     0x0                  2050   0    DynamicNotch: [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Showing an app notification
+2026-12-28 07:24:24.049758+0000 0x273f     Info        0x0                  2050   0    DynamicNotch: [com.Jackson.DynamicNotch.notifications:ExternalDrivesMonitor] External drives monitoring stopped

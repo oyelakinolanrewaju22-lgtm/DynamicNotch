@@ -1,0 +1,187 @@
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+System Integrity Protection status: disabled.
+== NC
+		"com.apple.notificationcenterui.agent" => disabled
+Bad request.
+Could not find service "com.apple.notificationcenterui.agent" in domain for user gui: 501
+24) "SoftwareUpdateNotificationManager" ASN:0x0-0x1d01d: 
+    bundleID="com.apple.SoftwareUpdateNotificationManager"
+    bundle path="/System/Library/PrivateFrameworks/SoftwareUpdate.framework/Versions/A/Resources/SoftwareUpdateNotificationManager.app"
+    executable path="/System/Library/PrivateFrameworks/SoftwareUpdate.framework/Versions/A/Resources/SoftwareUpdateNotificationManager.app/Contents/MacOS/SoftwareUpdateNotificationManager"
+    pid = 574 type="UIElement" flavor=3 Version="1" fileType="APPL" creator="????" Arch=x86_64 
+    checkin time = 65 seconds ago, 2026/12/28 07:20:59 ( 1 minutes, 5.41348 seconds ago )
+1238
+== NC after
+1238 /System/Library/CoreServices/NotificationCenter.app/Contents/MacOS/NotificationCenter
+1242 /System/Library/CoreServices/NotificationCenter.app/Contents/MacOS/NotificationCenter
+24) "SoftwareUpdateNotificationManager" ASN:0x0-0x1d01d: 
+    bundleID="com.apple.SoftwareUpdateNotificationManager"
+    bundle path="/System/Library/PrivateFrameworks/SoftwareUpdate.framework/Versions/A/Resources/SoftwareUpdateNotificationManager.app"
+    executable path="/System/Library/PrivateFrameworks/SoftwareUpdate.framework/Versions/A/Resources/SoftwareUpdateNotificationManager.app/Contents/MacOS/SoftwareUpdateNotificationManager"
+    pid = 574 type="UIElement" flavor=3 Version="1" fileType="APPL" creator="????" Arch=x86_64 
+    checkin time = 71 seconds ago, 2026/12/28 07:20:59 ( 1 minutes, 10.6893 seconds ago )
+--
+29) "Notification Center" ASN:0x0-0x22022: 
+    bundleID="com.apple.notificationcenterui"
+    bundle path="/System/Library/CoreServices/NotificationCenter.app"
+    executable path="/System/Library/CoreServices/NotificationCenter.app/Contents/MacOS/NotificationCenter"
+    pid = 1242 type="UIElement" flavor=3 Version="1459.5.1.100" fileType="APPL" Arch=x86_64 sandboxed 
+    parentASN=ASN:0x1-0x4d9: 
+--
+30) "Notification Center" ASN:0x0-0x23023: 
+    bundleID="com.apple.notificationcenterui"
+    bundle path="/System/Library/CoreServices/NotificationCenter.app"
+    executable path="/System/Library/CoreServices/NotificationCenter.app/Contents/MacOS/NotificationCenter"
+    pid = 1238 type="UIElement" flavor=3 Version="1459.5.1.100" fileType="APPL" Arch=x86_64 sandboxed 
+
+CREATE TABLE access (    service        TEXT        NOT NULL,     client         TEXT        NOT NULL,     client_type    INTEGER     NOT NULL,     auth_value     INTEGER     NOT NULL,     auth_reason    INTEGER     NOT NULL,     auth_version   INTEGER     NOT NULL,     csreq          BLOB,     policy_id      INTEGER,     indirect_object_identifier_type    INTEGER,     indirect_object_identifier         TEXT NOT NULL DEFAULT 'UNUSED',     indirect_object_code_identity      BLOB,     flags          INTEGER,     last_modified  INTEGER     NOT NULL DEFAULT (CAST(strftime('%s','now') AS INTEGER)),     pid            INTEGER,     pid_version    INTEGER,     boot_uuid      TEXT NOT NULL DEFAULT 'UNUSED',     last_reminded  INTEGER     NOT NULL DEFAULT (CAST(strftime('%s','now') AS INTEGER)),     PRIMARY KEY (service, client, client_type, indirect_object_identifier),    FOREIGN KEY (policy_id) REFERENCES policies(id) ON DELETE CASCADE ON UPDATE CASCADE);
+kTCCServiceAccessibility|/bin/bash|2
+kTCCServiceAccessibility|/opt/hca/hosted-compute-agent|2
+kTCCServiceAccessibility|/opt/hca/start_hca.sh|2
+kTCCServiceAccessibility|/usr/bin/osascript|2
+kTCCServiceAccessibility|/usr/libexec/sshd-keygen-wrapper|2
+kTCCServiceAccessibility|/usr/local/opt/runner/provisioner/provisioner|2
+kTCCServiceAccessibility|/usr/local/opt/runner/runprovisioner.sh|2
+kTCCServiceAccessibility|com.apple.Terminal|2
+kTCCServiceAccessibility|com.apple.dt.Xcode-Helper|2
+kTCCServiceAccessibility|com.Jackson.DynamicNotch.notifications|2
+kTCCServiceAccessibility|/tmp/axdump|2
+kTCCServiceAccessibility|/private/tmp/axdump|2
+kTCCServiceAccessibility|/private/tmp/observe|2
+kTCCServiceAccessibility|/tmp/observe|2
+== CONTROL without the app
+[072302]
+close window at 0,0
+    AXNotificationCenterAlert Login Items, Background Items Added, “start_hca.sh” is an item that ca
+   close 0
+   CG pid 1238 on 1 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+[072305]
+clock press 0
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+[072309]
+   CG pid 1817 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+[072310]
+clock press 0
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+[072313]
+   CG pid 1842 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+[072330]
+   CG pid 1842 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+[072333]
+   CG pid 1842 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+== PERMISSION 1
+[072339]
+allow window at 0,0
+    AXNotificationCenterAlert “Tester1” Notifications, Notifications may include alerts, sounds, and
+   actions ["AXPress", "Name:Show Details", "Name:Don’t Allow", "Name:Allow", "Name:Close"]
+   allow 0
+   CG pid 1842 on 1 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+== BANNER 1
+[072340]
+see window at 30000,0
+    AXNotificationCenterBanner Tester1, Message 1, Hello from the tester
+   CG pid 1842 on 1 alpha 1 layer 23 x 30000 y 0 w 1920 h 1080
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+[072342]
+see window at 30000,0
+    AXNotificationCenterBanner Tester1, Message 1, Hello from the tester
+   CG pid 1842 on 1 alpha 1 layer 23 x 30000 y 0 w 1920 h 1080
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+== AFTER 1
+[072352]
+   CG pid 1842 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+== PANEL RIGHT AFTER A MESSAGE
+[072354]
+see window at 30000,0
+    AXNotificationCenterBanner Tester1, Message 4, Hello from the tester
+   CG pid 1842 on 1 alpha 1 layer 23 x 30000 y 0 w 1920 h 1080
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+[072354]
+clock press 0
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+[072355]
+   CG pid 2643 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+[072359]
+   CG pid 2643 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+[072406]
+   CG pid 2643 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+[072406]
+clock press 0
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+== PANEL LATER
+[072415]
+   CG pid 2855 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+[072415]
+clock press 0
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+[072418]
+   CG pid 3047 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+[072419]
+clock press 0
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+== QUIT WHILE HIDDEN
+[072423]
+see window at 0,0
+    AXNotificationCenterAlert “Tester2” Notifications, Notifications may include alerts, sounds, and
+   CG pid 3067 on 1 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+[072425]
+see window at 0,0
+    AXNotificationCenterAlert “Tester2” Notifications, Notifications may include alerts, sounds, and
+   CG pid 3067 on 1 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+   CG pid 1242 on 0 alpha 1 layer 23 x 0 y 0 w 1920 h 1080
+/Users/runner/work/_temp/7ad2541f-5389-4c20-a8fe-a704f48b2942.sh: line 38: kill: (2227) - No such process
+== APPLOG
+Wall Clock adjustment detected - results might be strange while using --end
+Timestamp               Ty Process[PID:TID]
+2026-12-28 07:23:16.217 E  DynamicNotch[2050:273f] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x60000129a2e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-28 07:23:16.504 I  DynamicNotch[2050:273f] [com.Jackson.DynamicNotch.notifications:ExternalDrivesMonitor] External drives monitoring started
+2026-12-28 07:23:16.522 Df DynamicNotch[2050:273f] [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Watching Notification Center
+2026-12-28 07:23:16.530 Df DynamicNotch[2050:273f] [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Watching Notification Center
+2026-12-28 07:23:16.530 Df DynamicNotch[2050:273f] [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] App notifications on, accessibility: true
+2026-12-28 07:23:17.367 E  DynamicNotch[2050:274b] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-28 07:23:17.367 E  DynamicNotch[2050:274b] (libCoreFSCache.dylib) Errors found! Invalidating cache...
+2026-12-28 07:23:17.478 E  DynamicNotch[2050:274b] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-28 07:23:17.478 E  DynamicNotch[2050:274b] (libCoreFSCache.dylib) Errors found! Invalidating cache...
+2026-12-28 07:23:36.655 Df DynamicNotch[2050:273f] [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Showing an app notification
+2026-12-28 07:23:39.530 Df DynamicNotch[2050:273f] [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Showing an app notification
+2026-12-28 07:23:39.531 Df DynamicNotch[2050:273f] [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Hiding the system banner
+2026-12-28 07:23:44.422 Df DynamicNotch[2050:273f] [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Restoring the system banner window
+2026-12-28 07:23:52.381 Df DynamicNotch[2050:273f] [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Showing an app notification
+2026-12-28 07:23:52.382 Df DynamicNotch[2050:273f] [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Hiding the system banner
+2026-12-28 07:23:55.542 Df DynamicNotch[2050:273f] [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Watching Notification Center
+2026-12-28 07:24:07.781 Df DynamicNotch[2050:273f] [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Watching Notification Center
+2026-12-28 07:24:16.543 Df DynamicNotch[2050:273f] [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Watching Notification Center
+2026-12-28 07:24:20.541 Df DynamicNotch[2050:273f] [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Watching Notification Center
+2026-12-28 07:24:22.157 Df DynamicNotch[2050:273f] [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Showing an app notification
+2026-12-28 07:24:23.938 I  DynamicNotch[2050:273f] [com.Jackson.DynamicNotch.notifications:ExternalDrivesMonitor] External drives monitoring stopped
+== TCC
+Wall Clock adjustment detected - results might be strange while using --end
+Timestamp               Ty Process[PID:TID]
+2026-12-28 07:23:16.505 E  tccd[150:21bc] [com.apple.TCC:access] TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=2050, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch attempted to call TCCAccessRequest for kTCCServiceAccessibility without the recommended com.apple.private.tcc.manager.check-by-audit-token entitlement
+2026-12-28 07:23:16.509 I  tccd[150:21bc] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=2050, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-28 07:23:16.514 I  tccd[150:2398] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=2050, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-28 07:23:16.520 I  tccd[150:21bb] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=2050, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-28 07:23:16.528 I  tccd[150:2398] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=2050, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-28 07:23:17.859 I  tccd[150:2398] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=2050, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-28 07:23:55.538 I  tccd[150:2398] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=2050, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-28 07:24:07.773 I  tccd[150:313f] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=2050, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-28 07:24:16.539 I  tccd[150:3365] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=2050, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-28 07:24:20.538 I  tccd[150:3365] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=2050, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+sample[3534]: sample cannot find any existing process you have access to which has a name like 'DynamicNotch'; try running with `sudo`.
+2026-12-28 07:24:37.908 system_profiler[3540:15005] Device PreExisted [00000001000002e6] Apple Paravirtual device
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
