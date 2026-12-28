@@ -40,7 +40,7 @@ final class AppShortcutsStore: ObservableObject {
         NSWorkspace.shared.openApplication(at: app, configuration: NSWorkspace.OpenConfiguration())
     }
 
-    /// Lets the user pick apps in a standard open panel.
+    /// Lets the user pick apps in a standard open panel, attached to the Settings window.
     func chooseApps() {
         guard canAddMore else { return }
         if let openPanel {
@@ -57,12 +57,20 @@ final class AppShortcutsStore: ObservableObject {
         panel.prompt = "Add"
 
         openPanel = panel
+        // Panels hide while their app is in the background, and the notch app often is.
+        panel.hidesOnDeactivate = false
         NSApp.activate(ignoringOtherApps: true)
-        // Not modal, so the notch keeps working while the panel is open.
-        panel.begin { [weak self] response in
+
+        let finish: (NSApplication.ModalResponse) -> Void = { [weak self] response in
             guard let self else { return }
             openPanel = nil
             if response == .OK { add(panel.urls) }
+        }
+        if let window = SettingsWindowController.shared.window, window.isVisible {
+            panel.beginSheetModal(for: window, completionHandler: finish)
+        } else {
+            panel.begin(completionHandler: finish)
+            panel.orderFrontRegardless()
         }
     }
 
