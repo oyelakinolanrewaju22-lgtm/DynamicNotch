@@ -46,6 +46,17 @@ struct AppNotificationsSettingsCard: View {
 
             Divider().opacity(0.6)
 
+            SettingsToggleRow(
+                title: "Hide the Mac's pop-up",
+                description: "Show messages only here. They stay in Notification Center, and alerts that wait for an answer still appear.",
+                systemImage: "eye.slash.fill",
+                color: .indigo,
+                isOn: $settings.isSystemBannerHidden,
+                accessibilityIdentifier: "settings.notifications.apps.hideBanner"
+            )
+
+            Divider().opacity(0.6)
+
             SettingsButtonRow(
                 title: "Accessibility access",
                 description: statusText,

@@ -16,7 +16,8 @@ final class AppNotificationsMonitor: ObservableObject {
 
     @Published private(set) var status: Status = .off
 
-    var onNotification: ((AppNotificationModel) -> Void)?
+    /// Returns whether the notch could show the notification.
+    var onNotification: ((AppNotificationModel) -> Bool)?
 
     private static let notificationCenterID = "com.apple.notificationcenterui"
     /// More new items than this at once means the Notification Center panel was opened.
@@ -31,6 +32,19 @@ final class AppNotificationsMonitor: ObservableObject {
     private var pollTimer: Timer?
     private var pendingScan: DispatchWorkItem?
     private var seenIDs: [String] = []
+    /// When each notification was last shown in the notch.
+    private var shownAt: [String: Date] = [:]
+    private var hiddenWindows: [(window: AXUIElement, origin: CGPoint)] = []
+    private var incompleteScans = 0
+
+    private static let offScreen = CGPoint(x: 30_000, y: 0)
+    /// Banners leave by themselves well within this time. Anything older is the Notification Center panel.
+    private static let bannerLifetime: TimeInterval = 12
+
+    /// Moves a banner out of sight once the notch shows it. It still ends up in Notification Center.
+    var hidesSystemBanners = false {
+        didSet { if !hidesSystemBanners { revealWindows() } }
+    }
     private var appURLs: [String: URL] = [:]
 
     private init() {}
@@ -72,7 +86,7 @@ final class AppNotificationsMonitor: ObservableObject {
 
     /// Shows a sample in the notch, without needing any access.
     func showSample() {
-        onNotification?(
+        _ = onNotification?(
             AppNotificationModel(
                 id: UUID().uuidString,
                 appName: "DynamicNotch",
@@ -114,7 +128,7 @@ final class AppNotificationsMonitor: ObservableObject {
         var created: AXObserver?
         let callback: AXObserverCallback = { _, _, _, _ in
             DispatchQueue.main.async {
-                AppNotificationsMonitor.shared.scheduleScan(after: 0.08)
+                AppNotificationsMonitor.shared.scheduleScan(after: 0)
             }
         }
         guard AXObserverCreate(pid, callback, &created) == .success, let created else {
@@ -129,6 +143,13 @@ final class AppNotificationsMonitor: ObservableObject {
 
         CFRunLoopAddSource(CFRunLoopGetMain(), AXObserverGetRunLoopSource(created), .commonModes)
         observers[pid] = created
+
+        // Puts back a window that was left out of sight, for example after a crash.
+        for window in elements(element, kAXWindowsAttribute) {
+            if let origin = position(of: window), origin.x >= Self.offScreen.x / 2 {
+                move(window, to: .zero)
+            }
+        }
 
         // Whatever is already on screen is not new.
         for banner in banners(ofProcess: pid) {
@@ -149,6 +170,7 @@ final class AppNotificationsMonitor: ObservableObject {
     private func detach() {
         pendingScan?.cancel()
         pendingScan = nil
+        revealWindows()
         for pid in Array(observers.keys) { removeObserver(for: pid) }
     }
 
@@ -166,17 +188,93 @@ final class AppNotificationsMonitor: ObservableObject {
         guard !observers.isEmpty else { return }
 
         var fresh: [AppNotificationModel] = []
-        for banner in observers.keys.flatMap({ banners(ofProcess: $0) }) {
-            guard let model = readBanner(banner), !seenIDs.contains(model.id) else { continue }
-            remember(model.id)
-            fresh.append(model)
+        var isIncomplete = false
+        var contents: [(window: AXUIElement, ids: [String], hasAlert: Bool)] = []
+
+        for pid in observers.keys {
+            let app = AXUIElementCreateApplication(pid)
+            AXUIElementSetMessagingTimeout(app, 0.25)
+            for window in elements(app, kAXWindowsAttribute) {
+                var ids: [String] = []
+                var hasAlert = false
+                for banner in banners(in: [window]) {
+                    if string(banner, kAXSubroleAttribute) == "AXNotificationCenterAlert" { hasAlert = true }
+                    guard let model = readBanner(banner) else {
+                        isIncomplete = true
+                        continue
+                    }
+                    ids.append(model.id)
+                    if !seenIDs.contains(model.id) {
+                        remember(model.id)
+                        fresh.append(model)
+                    }
+                }
+                contents.append((window, ids, hasAlert))
+            }
         }
 
-        guard fresh.count <= Self.maximumSimultaneousBanners, !Self.isScreenLocked else { return }
-        for notification in fresh {
-            logger.notice("Showing an app notification")
-            onNotification?(notification)
+        if fresh.count <= Self.maximumSimultaneousBanners, !Self.isScreenLocked {
+            for notification in fresh {
+                logger.notice("Showing an app notification")
+                if onNotification?(notification) == true { shownAt[notification.id] = Date() }
+            }
         }
+        shownAt = shownAt.filter { Date().timeIntervalSince($0.value) < Self.bannerLifetime }
+
+        for content in contents { updateVisibility(of: content.window, ids: content.ids, hasAlert: content.hasAlert) }
+
+        // A banner's text can arrive just after the banner, and a hidden window has to come back
+        // as soon as its banner is gone.
+        incompleteScans = isIncomplete ? incompleteScans + 1 : 0
+        if isIncomplete, incompleteScans < 6 {
+            scheduleScan(after: 0.05)
+        } else if !hiddenWindows.isEmpty {
+            scheduleScan(after: 0.2)
+        }
+    }
+
+    // MARK: - Hiding the system banner
+
+    /// Hides the window only while every banner in it is showing in the notch. Alerts wait for an
+    /// answer, so they stay visible.
+    private func updateVisibility(of window: AXUIElement, ids: [String], hasAlert: Bool) {
+        let isShownInNotch = !ids.isEmpty && ids.allSatisfy { shownAt[$0] != nil }
+        let hiddenIndex = hiddenWindows.firstIndex { CFEqual($0.window, window) }
+
+        if hidesSystemBanners, isShownInNotch, !hasAlert {
+            if hiddenIndex == nil {
+                guard let origin = position(of: window) else { return }
+                hiddenWindows.append((window, origin))
+                logger.notice("Hiding the system banner")
+            }
+            if let origin = position(of: window), origin.x < Self.offScreen.x / 2 {
+                move(window, to: Self.offScreen)
+            }
+        } else if let hiddenIndex {
+            move(window, to: hiddenWindows[hiddenIndex].origin)
+            hiddenWindows.remove(at: hiddenIndex)
+            logger.notice("Restoring the system banner window")
+        }
+        hiddenWindows.removeAll { attribute($0.window, kAXRoleAttribute) == nil }
+    }
+
+    private func revealWindows() {
+        for hidden in hiddenWindows { move(hidden.window, to: hidden.origin) }
+        hiddenWindows.removeAll()
+        shownAt.removeAll()
+    }
+
+    private func position(of element: AXUIElement) -> CGPoint? {
+        guard let value = attribute(element, kAXPositionAttribute),
+              CFGetTypeID(value) == AXValueGetTypeID() else { return nil }
+        var point = CGPoint.zero
+        return AXValueGetValue(value as! AXValue, .cgPoint, &point) ? point : nil
+    }
+
+    private func move(_ element: AXUIElement, to point: CGPoint) {
+        var point = point
+        guard let value = AXValueCreate(.cgPoint, &point) else { return }
+        AXUIElementSetAttributeValue(element, kAXPositionAttribute as CFString, value)
     }
 
     private func remember(_ id: String) {
@@ -196,7 +294,11 @@ final class AppNotificationsMonitor: ObservableObject {
         let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, 0.25)
 
-        var pending = elements(app, kAXWindowsAttribute)
+        return banners(in: elements(app, kAXWindowsAttribute))
+    }
+
+    private func banners(in roots: [AXUIElement]) -> [AXUIElement] {
+        var pending = roots
         var banners: [AXUIElement] = []
         var visited = 0
 

@@ -31,12 +31,13 @@ final class NotchExternalDevicesEventsHandler {
         }
 
         AppNotificationsMonitor.shared.onNotification = { [weak self] notification in
-            self?.handleAppNotification(notification)
+            self?.handleAppNotification(notification) ?? false
         }
     }
 
-    func handleAppNotification(_ notification: AppNotificationModel) {
-        guard settingsViewModel.notifications.isAppNotificationsEnabled else { return }
+    /// Returns whether the notification was sent to the notch.
+    func handleAppNotification(_ notification: AppNotificationModel) -> Bool {
+        guard settingsViewModel.notifications.isAppNotificationsEnabled else { return false }
 
         let content = AppNotificationNotchContent(
             notification: notification,
@@ -44,6 +45,7 @@ final class NotchExternalDevicesEventsHandler {
         )
         let duration = Double(settingsViewModel.notifications.externalDrivesNotificationDuration)
         notchViewModel.send(.showTemporaryNotification(content, duration: duration))
+        return true
     }
 
     func handleExternalDriveEvent(_ drive: ExternalDriveModel) {

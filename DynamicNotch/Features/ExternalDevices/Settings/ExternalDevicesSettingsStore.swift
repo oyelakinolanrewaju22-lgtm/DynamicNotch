@@ -22,6 +22,9 @@ final class ExternalDevicesSettingsStore: SettingsStoreBase {
     @StoredDefault(key: GeneralSettingsStorage.Keys.appNotificationsShowText, defaultValue: true)
     var isAppNotificationTextShown: Bool
 
+    @StoredDefault(key: GeneralSettingsStorage.Keys.appNotificationsHideBanner, defaultValue: true)
+    var isSystemBannerHidden: Bool
+
     override init(defaults: UserDefaults) {
         super.init(defaults: defaults)
     }
@@ -32,6 +35,7 @@ final class ExternalDevicesSettingsStore: SettingsStoreBase {
         isExternalDrivesShowEjectedEnabled = defaultBool(for: GeneralSettingsStorage.Keys.externalDrivesShowEjected)
         isAppNotificationsEnabled = defaultBool(for: GeneralSettingsStorage.Keys.appNotificationsEnabled)
         isAppNotificationTextShown = defaultBool(for: GeneralSettingsStorage.Keys.appNotificationsShowText)
+        isSystemBannerHidden = defaultBool(for: GeneralSettingsStorage.Keys.appNotificationsHideBanner)
     }
 }
 

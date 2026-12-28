@@ -89,6 +89,11 @@ extension AppDelegate {
                 }
             }
             .store(in: &cancellables)
+
+        settingsViewModel.externalDevices.$isSystemBannerHidden
+            .removeDuplicates()
+            .sink { AppNotificationsMonitor.shared.hidesSystemBanners = $0 }
+            .store(in: &cancellables)
     }
 
     func observeDockIconVisibilityChanges() {
