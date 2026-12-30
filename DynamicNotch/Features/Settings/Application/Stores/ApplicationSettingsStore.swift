@@ -58,6 +58,10 @@ final class ApplicationSettingsStore: SettingsStoreBase, NotchSettingsProviding 
     @StoredDefault(key: GeneralSettingsStorage.Keys.notchStrokeEnabled, defaultValue: false)
     var isShowNotchStrokeEnabled: Bool
 
+    /// A blur and shadow around the notch while it shows something.
+    @StoredDefault(key: GeneralSettingsStorage.Keys.notchHaloEnabled, defaultValue: false)
+    var isNotchHaloEnabled: Bool
+
     @Published var notchStrokeOpacity: Double {
         didSet {
             let clamped = Self.clampNotchStrokeOpacity(notchStrokeOpacity)
@@ -278,6 +282,7 @@ final class ApplicationSettingsStore: SettingsStoreBase, NotchSettingsProviding 
         resetGestures()
         resetNotchContentPriorities()
         isShowNotchStrokeEnabled = defaultBool(for: GeneralSettingsStorage.Keys.notchStrokeEnabled)
+        isNotchHaloEnabled = defaultBool(for: GeneralSettingsStorage.Keys.notchHaloEnabled)
         isNotchSizeTemporaryActivityEnabled = defaultBool(for: GeneralSettingsStorage.Keys.notchSizeTemporaryActivityEnabled)
         notchSizeTemporaryActivityDuration = Self.clampTemporaryActivityDuration(
             defaultInt(for: GeneralSettingsStorage.Keys.notchSizeTemporaryActivityDuration)

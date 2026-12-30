@@ -207,6 +207,7 @@ struct NotchInteractiveBodyView: View {
     }
 
     private var shouldShowBackdropBlur: Bool {
+        guard settingsViewModel.application.isNotchHaloEnabled else { return false }
         if isBackdropBlurWidthOnly {
             return notchViewModel.notchModel.baseWidth < notchViewModel.presentedNotchSize.width + backdropTrailingBubbleWidth
         }

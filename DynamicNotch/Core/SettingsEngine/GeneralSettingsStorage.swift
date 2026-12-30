@@ -8,6 +8,7 @@ enum GeneralSettingsStorage {
         static let notchHeight = "notchHeight"
         static let menuBarIcon = "isMenuBarIconVisible"
         static let notchStrokeEnabled = "isShowNotchStrokeEnabled"
+        static let notchHaloEnabled = "settings.notch.halo.enabled"
         static let notchStrokeOpacity = "notchStrokeOpacity"
         static let displayLocation = "displayLocation"
         static let preferredDisplayUUID = "settings.general.display.preferred.uuid"
@@ -134,6 +135,7 @@ enum GeneralSettingsStorage {
         Keys.notchHeight: 0,
         Keys.menuBarIcon: true,
         Keys.notchStrokeEnabled: true,
+        Keys.notchHaloEnabled: false,
         Keys.notchStrokeOpacity: 0.6,
         Keys.displayLocation: NotchDisplayLocation.main.rawValue,
         Keys.preferredDisplayUUID: "",

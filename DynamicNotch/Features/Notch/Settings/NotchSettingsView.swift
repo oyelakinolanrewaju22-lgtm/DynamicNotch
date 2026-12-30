@@ -75,6 +75,17 @@ struct NotchSettingsView: View {
             
             Divider().opacity(0.6)
             
+            SettingsToggleRow(
+                title: "Soft halo",
+                description: "Blur and shade the area around the notch while it shows something.",
+                systemImage: "circle.dotted.circle",
+                color: .gray,
+                isOn: $applicationSettings.isNotchHaloEnabled,
+                accessibilityIdentifier: "settings.general.notchHalo"
+            )
+            
+            Divider().opacity(0.6)
+            
             SettingsSliderRow(
                 title: "settings.notch.strokeOpacity.title",
                 description: "settings.notch.strokeOpacity.desc",

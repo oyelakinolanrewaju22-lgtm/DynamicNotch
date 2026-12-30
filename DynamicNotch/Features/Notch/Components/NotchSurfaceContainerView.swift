@@ -11,17 +11,6 @@ struct NotchSurfaceContainerView: View {
             .overlay {
                 contentOverlayWrapped
             }
-            .overlay(alignment: .top) {
-                if notchViewModel.isDynamicIsland,
-                   notchViewModel.notchModel.baseWidth > 0,
-                   notchViewModel.notchModel.baseHeight > 0 {
-                    DynamicIslandShape(cornerRadius: notchViewModel.notchModel.baseHeight * 0.5)
-                        .fill(.black)
-                        .frame(width: notchViewModel.notchModel.baseWidth - 2, height: notchViewModel.notchModel.baseHeight - 2)
-                        .offset(x: -notchViewModel.splitLeadingOffsetX, y: 1)
-                        .allowsHitTesting(false)
-                }
-            }
     }
     
     @ViewBuilder
@@ -38,7 +27,8 @@ struct NotchSurfaceContainerView: View {
             baseHeight: notchViewModel.notchModel.baseHeight
         )
         .shadow(
-            color: (notchViewModel.presentedNotchSize.height >= notchViewModel.notchModel.baseHeight + 30)
+            color: settingsViewModel.application.isNotchHaloEnabled &&
+            (notchViewModel.presentedNotchSize.height >= notchViewModel.notchModel.baseHeight + 30)
             ? .black.opacity(0.3) : .clear, radius: 30
         )
         .scaleEffect(
