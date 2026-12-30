@@ -1,0 +1,170 @@
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+System Integrity Protection status: disabled.
+== NC
+		"com.apple.notificationcenterui.agent" => disabled
+Bad request.
+Could not find service "com.apple.notificationcenterui.agent" in domain for user gui: 501
+20) "SoftwareUpdateNotificationManager" ASN:0x0-0x1d01d: 
+    bundleID="com.apple.SoftwareUpdateNotificationManager"
+    bundle path="/System/Library/PrivateFrameworks/SoftwareUpdate.framework/Versions/A/Resources/SoftwareUpdateNotificationManager.app"
+    executable path="/System/Library/PrivateFrameworks/SoftwareUpdate.framework/Versions/A/Resources/SoftwareUpdateNotificationManager.app/Contents/MacOS/SoftwareUpdateNotificationManager"
+    pid = 518 type="UIElement" flavor=3 Version="1" fileType="APPL" creator="????" Arch=x86_64 
+    coalition: 580
+1319
+_LSOpenURLsWithCompletionHandler() failed with error -600.
+== NC after
+1319 /System/Library/CoreServices/NotificationCenter.app/Contents/MacOS/NotificationCenter
+20) "SoftwareUpdateNotificationManager" ASN:0x0-0x1d01d: 
+    bundleID="com.apple.SoftwareUpdateNotificationManager"
+    bundle path="/System/Library/PrivateFrameworks/SoftwareUpdate.framework/Versions/A/Resources/SoftwareUpdateNotificationManager.app"
+    executable path="/System/Library/PrivateFrameworks/SoftwareUpdate.framework/Versions/A/Resources/SoftwareUpdateNotificationManager.app/Contents/MacOS/SoftwareUpdateNotificationManager"
+    pid = 518 type="UIElement" flavor=3 Version="1" fileType="APPL" creator="????" Arch=x86_64 
+    coalition: 580
+--
+29) "Notification Center" ASN:0x0-0x37037: (in front) 
+    bundleID="com.apple.notificationcenterui"
+    bundle path="/System/Library/CoreServices/NotificationCenter.app"
+    executable path="/System/Library/CoreServices/NotificationCenter.app/Contents/MacOS/NotificationCenter"
+    pid = 1319 type="UIElement" flavor=3 Version="1553.6.1" fileType="APPL" Arch=x86_64 sandboxed 
+    coalition: 873
+CREATE TABLE access (    service        TEXT        NOT NULL,     client         TEXT        NOT NULL,     client_type    INTEGER     NOT NULL,     auth_value     INTEGER     NOT NULL,     auth_reason    INTEGER     NOT NULL,     auth_version   INTEGER     NOT NULL,     csreq          BLOB,     policy_id      INTEGER,     indirect_object_identifier_type    INTEGER,     indirect_object_identifier         TEXT NOT NULL DEFAULT 'UNUSED',     indirect_object_code_identity      BLOB,     flags          INTEGER,     last_modified  INTEGER     NOT NULL DEFAULT (CAST(strftime('%s','now') AS INTEGER)),     pid            INTEGER,     pid_version    INTEGER,     boot_uuid      TEXT NOT NULL DEFAULT 'UNUSED',     last_reminded  INTEGER     NOT NULL DEFAULT (CAST(strftime('%s','now') AS INTEGER)),     PRIMARY KEY (service, client, client_type, indirect_object_identifier),    FOREIGN KEY (policy_id) REFERENCES policies(id) ON DELETE CASCADE ON UPDATE CASCADE);
+kTCCServiceAccessibility|/bin/bash|2
+kTCCServiceAccessibility|/opt/hca/hosted-compute-agent|2
+kTCCServiceAccessibility|/opt/hca/start_hca.sh|2
+kTCCServiceAccessibility|/usr/bin/osascript|2
+kTCCServiceAccessibility|/usr/libexec/sshd-keygen-wrapper|2
+kTCCServiceAccessibility|/usr/local/opt/runner/provisioner/provisioner|2
+kTCCServiceAccessibility|/usr/local/opt/runner/runprovisioner.sh|2
+kTCCServiceAccessibility|com.apple.Terminal|2
+kTCCServiceAccessibility|com.apple.dt.Xcode-Helper|2
+kTCCServiceAccessibility|com.Jackson.DynamicNotch.notifications|2
+kTCCServiceAccessibility|/tmp/axdump|2
+kTCCServiceAccessibility|/private/tmp/axdump|2
+kTCCServiceAccessibility|/private/tmp/observe|2
+kTCCServiceAccessibility|/tmp/observe|2
+Black.png
+Blue Violet.png
+Cyan.png
+Dusty Rose.png
+Electric Blue.png
+Gold 2.png
+Gold.png
+Ocher.png
+Plum.png
+Red Orange.png
+Rose Gold.png
+Silver.png
+Soft Pink.png
+Space Gray Pro.png
+Space Gray.png
+Stone.png
+Teal.png
+Turquoise Green.png
+Yellow.png
+== EMPTY
+click (960.0, 24.0)
+move (960.0, 500.0)
+== THREE APPS
+click (960.0, 24.0)
+move (902.0, 45.0)
+move (960.0, 500.0)
+click (960.0, 24.0)
+click (902.0, 45.0)
+AFTER ICON CLICK:
+3011 Calculator
+move (960.0, 500.0)
+== NOTIFICATION WHILE OPEN
+click (960.0, 24.0)
+move (960.0, 500.0)
+== HALO ON
+click (960.0, 24.0)
+move (960.0, 500.0)
+3551 DynamicNotch
+== APPLOG
+2026-12-30 15:38:15.971 E  DynamicNotch[1950:2c63] [com.apple.appintents:Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSD
+2026-12-30 15:38:16.869 E  DynamicNotch[1950:2c57] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x600001898dc0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-30 15:38:19.539 I  DynamicNotch[1950:2c57] [com.Jackson.DynamicNotch.notifications:ExternalDrivesMonitor] External drives monitoring started
+2026-12-30 15:38:20.109 Df DynamicNotch[1950:2c57] [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Watching Notification Center
+2026-12-30 15:38:20.109 Df DynamicNotch[1950:2c57] [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] App notifications on, accessibility: true
+2026-12-30 15:38:20.365 E  DynamicNotch[1950:2c57] [com.apple.CarbonCore:foldermgr] FSFindFolder failed with error=-43
+2026-12-30 15:38:20.365 E  DynamicNotch[1950:2c57] [com.apple.CarbonCore:foldermgr] FSFindFolder failed with error=-43
+2026-12-30 15:38:20.365 E  DynamicNotch[1950:2c57] [com.apple.CarbonCore:foldermgr] FSFindFolder failed with error=-43
+2026-12-30 15:38:20.388 E  DynamicNotch[1950:2c57] [com.apple.xprotect:xprotect] Rule path is not accessible: /var/protected/xprotect/XProtect.bundle/Contents/Resources/XPScripts.yr
+2026-12-30 15:38:20.388 E  DynamicNotch[1950:2c57] [com.apple.xprotect:xprotect] Error reading rules: (null)
+2026-12-30 15:38:21.944 E  DynamicNotch[1950:2c68] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-30 15:38:22.095 E  DynamicNotch[1950:2c68] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-30 15:38:22.613 F  DynamicNotch[1950:2c57] [com.apple.SwiftUI:Invalid Configuration] Update NavigationRequestObserver tried to update multiple times per frame.
+2026-12-30 15:38:24.598 E  DynamicNotch[1950:2c57] [com.apple.xprotect:xprotect] Rule path is not accessible: /var/protected/xprotect/XProtect.bundle/Contents/Resources/XPScripts.yr
+2026-12-30 15:38:24.598 E  DynamicNotch[1950:2c57] [com.apple.xprotect:xprotect] Error reading rules: (null)
+2026-12-30 15:38:40.274 E  DynamicNotch[2293:324b] [com.apple.appintents:Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescri
+2026-12-30 15:38:40.274 E  DynamicNotch[2293:324b] [com.apple.AppKit:Application] Error registering app with intents framework: Error Domain=NSCocoaErrorDomain Code=4097 UserInfo={NSDebugDescription=<private>}
+2026-12-30 15:38:40.278 E  DynamicNotch[2293:324c] [com.apple.appintents:Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescri
+2026-12-30 15:38:40.278 E  DynamicNotch[2293:324c] [com.apple.appintents:Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSD
+2026-12-30 15:38:40.283 E  DynamicNotch[2293:3254] [com.apple.appintents:Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescri
+2026-12-30 15:38:40.283 E  DynamicNotch[2293:3254] [com.apple.appintents:Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSD
+2026-12-30 15:38:40.286 E  DynamicNotch[2293:3256] [com.apple.appintents:Connection] Will NOT re-try to establish the connection
+2026-12-30 15:38:40.289 E  DynamicNotch[2293:324c] [com.apple.appintents:Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescri
+2026-12-30 15:38:40.289 E  DynamicNotch[2293:324c] [com.apple.appintents:Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSD
+2026-12-30 15:38:41.246 E  DynamicNotch[2293:3245] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x60000320ace0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-30 15:38:41.712 I  DynamicNotch[2293:3245] [com.Jackson.DynamicNotch.notifications:ExternalDrivesMonitor] External drives monitoring started
+2026-12-30 15:38:41.848 Df DynamicNotch[2293:3245] [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Watching Notification Center
+2026-12-30 15:38:41.848 Df DynamicNotch[2293:3245] [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] App notifications on, accessibility: true
+2026-12-30 15:38:42.027 E  DynamicNotch[2293:3245] [com.apple.CarbonCore:foldermgr] FSFindFolder failed with error=-43
+2026-12-30 15:38:42.027 E  DynamicNotch[2293:3245] [com.apple.CarbonCore:foldermgr] FSFindFolder failed with error=-43
+2026-12-30 15:38:42.027 E  DynamicNotch[2293:3245] [com.apple.CarbonCore:foldermgr] FSFindFolder failed with error=-43
+2026-12-30 15:38:42.033 E  DynamicNotch[2293:3245] [com.apple.xprotect:xprotect] Rule path is not accessible: /var/protected/xprotect/XProtect.bundle/Contents/Resources/XPScripts.yr
+2026-12-30 15:38:42.033 E  DynamicNotch[2293:3245] [com.apple.xprotect:xprotect] Error reading rules: (null)
+2026-12-30 15:38:43.092 F  DynamicNotch[2293:3245] [com.apple.SwiftUI:Invalid Configuration] Update NavigationRequestObserver tried to update multiple times per frame.
+2026-12-30 15:38:44.438 E  DynamicNotch[2293:3245] [com.apple.xprotect:xprotect] Rule path is not accessible: /var/protected/xprotect/XProtect.bundle/Contents/Resources/XPScripts.yr
+2026-12-30 15:38:44.438 E  DynamicNotch[2293:3245] [com.apple.xprotect:xprotect] Error reading rules: (null)
+2026-12-30 15:38:58.933 E  DynamicNotch[2293:37ca] [com.apple.siri:Utility] AFIsDeviceGreymatterEligible Missing entitlements for os_eligibility lookup
+2026-12-30 15:39:25.945 Df DynamicNotch[2293:3245] [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Showing an app notification
+2026-12-30 15:39:43.083 E  DynamicNotch[3551:4347] [com.apple.appintents:Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescri
+2026-12-30 15:39:43.084 E  DynamicNotch[3551:4347] [com.apple.AppKit:Application] Error registering app with intents framework: Error Domain=NSCocoaErrorDomain Code=4097 UserInfo={NSDebugDescription=<private>}
+2026-12-30 15:39:43.086 E  DynamicNotch[3551:434b] [com.apple.appintents:Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescri
+2026-12-30 15:39:43.086 E  DynamicNotch[3551:434b] [com.apple.appintents:Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSD
+2026-12-30 15:39:43.089 E  DynamicNotch[3551:434e] [com.apple.appintents:Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescri
+2026-12-30 15:39:43.089 E  DynamicNotch[3551:434e] [com.apple.appintents:Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSD
+2026-12-30 15:39:43.093 E  DynamicNotch[3551:4348] [com.apple.appintents:Connection] Will NOT re-try to establish the connection
+2026-12-30 15:39:43.094 E  DynamicNotch[3551:4347] [com.apple.appintents:Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescri
+2026-12-30 15:39:43.094 E  DynamicNotch[3551:4347] [com.apple.appintents:Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSD
+2026-12-30 15:39:43.965 E  DynamicNotch[3551:4341] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x6000037b4ee0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-30 15:39:44.410 I  DynamicNotch[3551:4341] [com.Jackson.DynamicNotch.notifications:ExternalDrivesMonitor] External drives monitoring started
+2026-12-30 15:39:44.498 Df DynamicNotch[3551:4341] [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] Watching Notification Center
+2026-12-30 15:39:44.498 Df DynamicNotch[3551:4341] [com.Jackson.DynamicNotch.notifications:AppNotificationsMonitor] App notifications on, accessibility: true
+2026-12-30 15:39:44.711 E  DynamicNotch[3551:4341] [com.apple.CarbonCore:foldermgr] FSFindFolder failed with error=-43
+2026-12-30 15:39:44.711 E  DynamicNotch[3551:4341] [com.apple.CarbonCore:foldermgr] FSFindFolder failed with error=-43
+2026-12-30 15:39:44.712 E  DynamicNotch[3551:4341] [com.apple.CarbonCore:foldermgr] FSFindFolder failed with error=-43
+2026-12-30 15:39:44.718 E  DynamicNotch[3551:4341] [com.apple.xprotect:xprotect] Rule path is not accessible: /var/protected/xprotect/XProtect.bundle/Contents/Resources/XPScripts.yr
+2026-12-30 15:39:44.718 E  DynamicNotch[3551:4341] [com.apple.xprotect:xprotect] Error reading rules: (null)
+2026-12-30 15:39:46.014 F  DynamicNotch[3551:4341] [com.apple.SwiftUI:Invalid Configuration] Update NavigationRequestObserver tried to update multiple times per frame.
+2026-12-30 15:39:47.508 E  DynamicNotch[3551:4341] [com.apple.xprotect:xprotect] Rule path is not accessible: /var/protected/xprotect/XProtect.bundle/Contents/Resources/XPScripts.yr
+2026-12-30 15:39:47.508 E  DynamicNotch[3551:4341] [com.apple.xprotect:xprotect] Error reading rules: (null)
+2026-12-30 15:40:01.698 E  DynamicNotch[3551:4348] [com.apple.siri:Utility] AFIsDeviceGreymatterEligible Missing entitlements for os_eligibility lookup
+== TCC
+Timestamp               Ty Process[PID:TID]
+2026-12-30 15:38:19.545 E  tccd[160:2db9] [com.apple.TCC:access] TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=1950, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch attempted to call TCCAccessRequest for kTCCServiceAccessibility without the recommended com.apple.private.tcc.manager.check-by-audit-token entitlement
+2026-12-30 15:38:19.555 I  tccd[160:2db9] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=1950, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-30 15:38:19.569 I  tccd[160:2db9] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=1950, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-30 15:38:19.586 I  tccd[160:2baf] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=1950, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-30 15:38:22.442 I  tccd[160:2db9] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=1950, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-30 15:38:41.714 E  tccd[160:2baf] [com.apple.TCC:access] TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=2293, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch attempted to call TCCAccessRequest for kTCCServiceAccessibility without the recommended com.apple.private.tcc.manager.check-by-audit-token entitlement
+2026-12-30 15:38:41.719 I  tccd[160:2baf] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=2293, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-30 15:38:41.751 I  tccd[160:2dbb] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=2293, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-30 15:38:41.772 I  tccd[160:2dbb] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=2293, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-30 15:38:42.906 I  tccd[160:2baf] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=2293, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-30 15:39:16.570 I  tccd[160:3916] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=2293, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-30 15:39:44.413 E  tccd[160:39ff] [com.apple.TCC:access] TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=3551, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch attempted to call TCCAccessRequest for kTCCServiceAccessibility without the recommended com.apple.private.tcc.manager.check-by-audit-token entitlement
+2026-12-30 15:39:44.419 I  tccd[160:39ff] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=3551, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-30 15:39:44.428 I  tccd[160:3ab6] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=3551, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-30 15:39:44.439 I  tccd[160:3ab6] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=3551, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-30 15:39:45.764 I  tccd[160:39ff] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=3551, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-30 15:39:45.774 I  tccd[160:3ab6] [com.apple.TCC:access] Handling access request to kTCCServiceAccessibility, from Sub:{com.Jackson.DynamicNotch.notifications}Resp:{TCCDProcess: identifier=com.Jackson.DynamicNotch.notifications, pid=3551, auid=501, euid=501, binary_path=/Applications/DynamicNotch.app/Contents/MacOS/DynamicNotch}, ReqResult(Auth Right: Allowed (System Set), promptType: 1,DB Action:None, UpdateVerifierData)
+Sampling process 3551 for 2 seconds with 1 millisecond of run time between samples
+Sampling completed, processing symbols...
+Sample analysis of process 3551 written to file r/sample.txt
+3551 DynamicNotch
+2026-12-30 15:40:22.034 system_profiler[4391:19689] Device PreExisted [00000001000002ee] Apple Paravirtual device
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
