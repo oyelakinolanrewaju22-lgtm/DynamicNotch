@@ -34,17 +34,12 @@ jobs:
           B=com.Jackson.DynamicNotch.notifications
           S() { sleep "$2"; screencapture -x -C -R560,0,800,300 r/$1.png; }
           defaults write $B hasSeenOnboarding -bool true
+          osascript -e 'tell application "System Events" to tell every desktop to set picture to "/System/Library/Desktop Pictures/Solid Colors/Silver.png"'; ls "/System/Library/Desktop Pictures/Solid Colors" | head -40
           echo "== EMPTY"; open /Applications/DynamicNotch.app; sleep 18; S 01-idle 0
           /tmp/click click 960 24; S 02-empty-open 1.2; /tmp/click move 960 500; S 03-empty-left 2.5
           K() { osascript -e "tell application \"System Events\" to $1"; sleep "${2:-1}"; }
           F() { sleep "$2"; screencapture -x r/$1.png; }
           W() { for k in $(seq 1 60); do N=$(osascript -e "tell application \"System Events\" to get name of every window of process \"DynamicNotch\"" 2>&1); case "$N" in *$1*) break;; esac; sleep 2; done; echo "waited $((k*2))s for $1: $N"; }
-          /tmp/click click 960 24; sleep 1.2; /tmp/click click 960 45; /tmp/click move 960 900; F full-1-settings 6
-          /tmp/press Choose 60; /tmp/press SHEET 120; F full-2-chooser 3
-          K 'keystroke "g" using {command down, shift down}' 8; K 'keystroke "/System/Applications/Chess.app"' 5; K 'key code 36' 8; F full-3-picked 0; /tmp/press Add 20; sleep 6
-          echo "SAVED:"; defaults read $B settings.notch.appShortcuts; F full-4-added 0
-          /tmp/click click 960 24; S 04-one-app 2; /tmp/click move 960 900; sleep 3
-          /tmp/press Remove 20; sleep 2; echo "AFTER REMOVE:"; defaults read $B settings.notch.appShortcuts
           pkill -x DynamicNotch; sleep 2
           echo "== THREE APPS"; defaults write $B settings.notch.appShortcuts -array /System/Applications/Calculator.app /System/Applications/Notes.app /System/Applications/Chess.app
           open /Applications/DynamicNotch.app; sleep 18
@@ -54,6 +49,7 @@ jobs:
           /tmp/click click 960 24; sleep 1.5; pgrep -lx "Calculator|Notes|Chess"; /tmp/click click 902 45; sleep 5; echo "AFTER ICON CLICK:"; pgrep -lx "Calculator|Notes|Chess"; S 09-after-launch 0
           /tmp/click move 960 500; sleep 1
           echo "== NOTIFICATION WHILE OPEN"; /tmp/click click 960 24; sleep 1; for q in 1 2; do osascript -e "display notification \"Body $q\" with title \"Interrupts $q\""; sleep 1.5; done; S 10-interrupt 1; /tmp/click move 960 500; S 11-interrupt-left 2; S 12-later 9
+          echo "== HALO ON"; pkill -x DynamicNotch; sleep 2; defaults write $B settings.notch.halo.enabled -bool true; open /Applications/DynamicNotch.app; sleep 18; /tmp/click click 960 24; S 13-halo-on 1.5; /tmp/click move 960 500
           pgrep -lx DynamicNotch
           echo == APPLOG; log show --info --last 6m --style compact --predicate 'subsystem == "com.Jackson.DynamicNotch.notifications" or (process == "DynamicNotch" and messageType >= 16)' | cut -c1-260 | tail -60
           echo == TCC; log show --info --last 6m --style compact --predicate 'process == "tccd" and eventMessage contains "DynamicNotch" and eventMessage contains "Accessib"' | cut -c1-500 | tail -20
